@@ -178,15 +178,18 @@ function renderTimeline(){
 }
 
 // ---------- posts / embeds ----------
+// posts que saíram do ar no Instagram (testado em 18/12/26)
+const NO_EMBED = ['DQ5AejRkuFz','DRNC9gBkRbS','DRAt0MTklhj','DRUrvy1jvZt','DSGAgRtksF-','DRxoWMKEs80'];
 const dlab = d => d? d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(2,4) : '';
 function postCard(p, opts={}){
-  const ig = p.u && p.u.includes('instagram.com');
-  const frame = ig ? `<blockquote class="instagram-media" data-instgrm-permalink="${p.u}?utm_source=ig_embed&utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;margin:0;width:100%"><a href="${p.u}" target="_blank" rel="noopener" style="display:block;padding:40px 16px;text-align:center;color:#12472D;font:500 13px 'Fira Sans',sans-serif">assistir no Instagram ↗</a></blockquote>`
+  const m = (p.u||'').match(/instagram\.com\/p\/([\w-]+)/);
+  if(m && NO_EMBED.includes(m[1])) return `<div class="post"><div class="frame gone"><div><span class="t">${FMT_LABEL[p.f].replace(' (carrossel)','')}</span><b>${big(p.v)}</b><small>visualizações</small><b>${big(p.it)}</b><small>interações</small><p>Este post não está mais disponível no Instagram. Os números são do relatório da campanha.</p></div></div><div class="pc"><b>${p.i}</b><span>${dlab(p.d)}</span></div></div>`;
+  const frame = m ? `<iframe src="https://www.instagram.com/p/${m[1]}/embed/" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; fullscreen" title="Post de ${p.i} no Instagram"></iframe>`
     : `<div style="padding:40px 16px;text-align:center;font-size:13px">${FMT_LABEL[p.f]} · ${big(p.v)} views</div>`;
   return `<div class="post"><div class="frame">${frame}</div><div class="pc"><b>${p.i}</b><span>${dlab(p.d)}</span><span class="t">${FMT_LABEL[p.f].replace(' (carrossel)','')}</span><span><b>${big(p.v)}</b> views</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">ver post ↗</a>`:''}</div></div>`;
 }
 let igTimer=null;
-function processEmbeds(){ clearTimeout(igTimer); igTimer=setTimeout(()=>{ if(window.instgrm&&window.instgrm.Embeds) window.instgrm.Embeds.process(); else igTimer=setTimeout(processEmbeds,600); },50); }
+function processEmbeds(){}
 const perView = () => window.innerWidth>=1100?3:(window.innerWidth>=700?2:1);
 const ini = i => name(i).split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 

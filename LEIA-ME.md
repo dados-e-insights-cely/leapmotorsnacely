@@ -1,6 +1,6 @@
 # Leapmotor + cely · 2026 em influência
 
-Site estático com senha. Senha atual: **leapnacely2026** (linha 4 do `middleware.js`).
+Site estático com senha. Senha atual: **leap&cely2026** (linha 4 do `middleware.js`).
 
 ## Publicar pela primeira vez
 1. No GitHub, organização **dados-e-insights-cely** → **New repository** → nome `leapmotornacely-2026` → **Private** → **Create repository**.

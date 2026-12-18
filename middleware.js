@@ -1,6 +1,6 @@
 // Proteção por senha (Vercel Routing Middleware).
 // Para trocar a senha, edite a linha abaixo e suba só este arquivo no GitHub.
-const PASSWORD = 'leapnacely2026';
+const PASSWORD = 'leap&cely2026';
 export const config = { matcher: ['/((?!assets/cely).*)'] };
 
 const COOKIE = 'leap_auth';

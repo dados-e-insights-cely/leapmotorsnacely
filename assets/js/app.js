@@ -186,10 +186,15 @@ function postCard(p, opts={}){
   if(m && NO_EMBED.includes(m[1])) return `<div class="post"><div class="frame gone"><div><span class="t">${FMT_LABEL[p.f].replace(' (carrossel)','')}</span><b>${big(p.v)}</b><small>visualizações</small><b>${big(p.it)}</b><small>interações</small><p>Este post não está mais disponível no Instagram. Os números são do relatório da campanha.</p></div></div><div class="pc"><b>${p.i}</b><span>${dlab(p.d)}</span></div></div>`;
   const frame = m ? `<iframe src="https://www.instagram.com/p/${m[1]}/embed/" loading="lazy" scrolling="no" allowtransparency="true" allow="encrypted-media; fullscreen" title="Post de ${p.i} no Instagram"></iframe>`
     : `<div style="padding:40px 16px;text-align:center;font-size:13px">${FMT_LABEL[p.f]} · ${big(p.v)} views</div>`;
-  return `<div class="post"><div class="frame">${frame}</div><div class="pc"><b>${p.i}</b><span>${dlab(p.d)}</span><span class="t">${FMT_LABEL[p.f].replace(' (carrossel)','')}</span><span><b>${big(p.v)}</b> views</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">ver post ↗</a>`:''}</div></div>`;
+  return `<div class="post"><div class="frame">${frame}</div>${m?'<button class="reload" type="button">↻ recarregar post</button>':''}<div class="pc"><b>${p.i}</b><span>${dlab(p.d)}</span><span class="t">${FMT_LABEL[p.f].replace(' (carrossel)','')}</span><span><b>${big(p.v)}</b> views</span>${p.u?`<a href="${p.u}" target="_blank" rel="noopener">ver post ↗</a>`:''}</div></div>`;
 }
 let igTimer=null;
 function processEmbeds(){}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.reload'); if(!b) return;
+  const f = b.parentElement.querySelector('iframe'); if(!f) return;
+  const src = f.src; f.src = 'about:blank'; setTimeout(()=>{ f.src = src; }, 60);
+});
 const perView = () => window.innerWidth>=1100?3:(window.innerWidth>=700?2:1);
 const ini = i => name(i).split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
 
